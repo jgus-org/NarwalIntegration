@@ -6,7 +6,7 @@ Uses Pillow for image rendering.
 Map data format (confirmed from live robot data):
   - Compressed with standard zlib (header 78 01)
   - Decompressed data is a protobuf message: field 1 = packed repeated varints
-  - Skip 4-byte protobuf header, then decode varints
+  - Skip the protobuf field tag and variable-length packed-data length, then decode varints
   - Each varint encodes: room_id = value >> 8, pixel_type = value & 0xFF
   - Value 0 = unknown/outside, 0x20 = unassigned floor, 0x28 = unassigned obstacle
   - pixel_type & 0x10 = wall/border edge (darken the room color)

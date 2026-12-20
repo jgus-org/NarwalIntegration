@@ -72,7 +72,7 @@ Models marked **Not Compatible** use a different protocol or are cloud-only. Thi
 
 - Narwal vacuum on the same local network as Home Assistant
 - Port 9002 reachable (no firewall blocking)
-- Home Assistant 2025.1.0+ / Python 3.12+
+- Home Assistant 2025.1.0+ / Python 3.12+; room-specific cleaning requires Home Assistant 2026.3+
 
 ## Known Limitations
 
@@ -88,13 +88,13 @@ These features have been researched and probed but are **on hold** pending furth
 
 | Feature | Status | Blocker |
 |---------|--------|---------|
-| **Camera snapshots** | Client method works (robot returns ~170KB) | Image data is **AES-encrypted** — APK reverse engineering needed for decryption key |
-| **Camera LED control** | Partial response from robot | Correct payload format unconfirmed; needs idle-state testing |
+| **Camera snapshots** | Protocol client method exists; returns encrypted image data | Image data is **AES-encrypted** — APK reverse engineering needed for decryption key; no HA entity is exposed |
+| **Camera LED control** | Protocol client method exists | Payload validation is unconfirmed; needs idle-state testing; no HA entity is exposed |
 | **Vision obstacle overlay** | Built, tested, and removed | Robot broadcasts raw AI candidates (3-6x more than app shows), not confirmed detections. Unusable for map overlay. |
 | **Patrol / cruise mode** | Topics identified in APK | Not yet probed; depends on camera working first |
 | **Custom clean settings** | Protocol known | Not yet exposed in HA UI |
 
-Camera snapshot and LED entities will be added once the AES decryption key is extracted from the Narwal APK.
+Camera snapshot and LED entities will be added once image decryption and payload validation are resolved.
 
 ## Troubleshooting
 

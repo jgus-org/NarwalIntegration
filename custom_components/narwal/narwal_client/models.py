@@ -364,12 +364,12 @@ class MapData:
 class MapDisplayData:
     """Real-time robot position from map/display_map broadcasts.
 
-    Sent every ~1.5s during active cleaning. Contains robot position in cm,
+    Sent every ~1.5s during active cleaning. Contains robot position in decimeters,
     heading in radians, and a small cleaned-area grid overlay (NOT the full
     house map — that comes from get_map).
 
     Validated field layout (live capture 2026-02-28, 13 broadcasts):
-      field 1.1: {1: x_cm, 2: y_cm} — robot position as float32 centimeters
+      field 1.1: {1: x_dm, 2: y_dm} — robot position as float32 decimeters
       field 1.2: heading as float32 radians
       field 5: dock/reference position (constant, same format)
       field 7: cleaned-area grid {1: width, 2: height, 3: compressed_bytes}
